@@ -27,9 +27,9 @@ public class Day6 {
         Long[] testArray = new Long[]{3L, 4L, 3L, 1L, 2L};
 
         long result;
-        System.out.println("\nTest cases:");
-        result = partOne(new ArrayList<>(Arrays.asList(testArray)), 80);
-        System.out.printf("test: %d\n", result);
+//        System.out.println("\nTest cases:");
+//        result = partOne(new ArrayList<>(Arrays.asList(testArray)), 80);
+//        System.out.printf("test: %d\n", result);
 
         System.out.println("\nPart one:");
         result = partOne(new ArrayList<>(inputAsNumbers), 80);
@@ -43,6 +43,7 @@ public class Day6 {
 
     public static long partOne(List<Long> fishs, int totalDays) {
 
+        // TODO refactor Hashmaps to arrays, since the keys are only numbers
         Map<Long, Long> parentCount = new HashMap<>();
         Map<Long, Long> childrenCount = new HashMap<>();
 
