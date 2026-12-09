@@ -1637,16 +1637,33 @@ const findGridLength = () => {
   return counter
 }
 
-const half = Math.floor(findGridLength() / 2)
+const gridLength = findGridLength()
+const half = Math.floor(gridLength / 2)
 console.log({ half })
 
-
+// const drawGrid = () => {
+//   corner
+//
+//   let node = corner
+//   let toVisit = []
+//   let visited = []
+//
+//   do {
+//     adjMat[node]
+//       .filter(n => visited.indexOf(n) === -1 && toVisit.indexOf(n) === -1)
+//       .forEach(n => toVisit.push(n))
+//     node = toVisit.pop()
+//
+//   } while (node !== undefined)
+// }
+// drawGrid()
 
 // find center
 // to go both edge nodes
 // find the edge node that is equal of edge node and not the corner
 // find other 2 inside nodes (not the previous ones)
 // 
+
 
 const findCenter = () => {
 
@@ -1675,3 +1692,108 @@ const findCenter = () => {
 
 const center = findCenter()
 console.log({ center })
+
+
+const fillGrid = () => {
+  const grid = Array.from({ length: gridLength }, () => Array.from({ length: gridLength }))
+  let prev = corner
+  let node = adjMat[prev][0]
+
+  let x = 2, y = 0
+  grid[0][0] = corner
+  grid[0][1] = node
+
+  let leftEdge = adjMat[prev][1];
+  let rightEdge
+  grid[1][0] = leftEdge
+
+  // walk along 1st row
+  while (true) {
+    const grp = Object.groupBy(adjMat[node], (idx) => adjMat[idx].length)
+    if (grp[2] !== undefined && grp[2][0] !== corner) {
+      prev = node
+      node = grp[2][0]
+      grid[y++][x] = node
+      break
+    }
+    if (grp[3][0] === prev) {
+      prev = node
+      node = grp[3][1]
+    } else {
+      prev = node
+      node = grp[3][0]
+    }
+    grid[y][x++] = node
+  }
+
+  while (y <= gridLength - 2) {
+    if (y === 39) {
+      debugger;
+    }
+
+    // state: node at 1st row last elem
+    node = adjMat[node].filter(n => n !== grid[y - 1][x - 1] && n !== grid[Math.max(y - 2, 0)][x])[0]
+    grid[y][x] = node
+    rightEdge = adjMat[node].filter(n => adjMat[n].length === ((y < gridLength - 3) ? 3 : 2) && n !== grid[y - 1][x])[0]
+    grid[y + 1][x] = rightEdge
+    x--
+
+    // walk along 2nd row backwards
+    // state: node = 2nd row last elem
+    while (true) {
+      const grp = Object.groupBy(adjMat[node], (idx) => adjMat[idx].length)
+      if (grp[3] !== undefined && grp[3].indexOf(grid[y][0]) >= 0) {
+        break
+      }
+
+      node = grp[4].filter(n => n !== grid[y - 1][x + 1] && adjMat[n].indexOf(grid[y - 1][x]) >= 0)[0]
+      grid[y][x--] = node
+    }
+
+    // state: node at 2nd row 1st elem
+    node = grid[y][0]
+    node = adjMat[node].filter(n => n !== grid[y - 1][x] && adjMat[n].length === ((y < gridLength - 2) ? 3 : 2))[0]
+    grid[++y][x] = node
+
+    // state: node at 3rd row 1st elem
+    leftEdge = adjMat[node].filter(n => n !== leftEdge && adjMat[n].length === ((y < gridLength - 1) ? 3 : 2))[0]
+    if (leftEdge !== undefined) {
+      grid[y + 1][x] = leftEdge
+    }
+    x++
+
+    // walk along 3rd row forwards
+    while (true) {
+      const grp = Object.groupBy(adjMat[node], (idx) => adjMat[idx].length)
+      const rightDegree = ((y < gridLength - 1) ? 3 : 2)
+      if (grp[rightDegree] !== undefined && grp[rightDegree].indexOf(grid[y][gridLength - 1]) >= 0) {
+        break
+      }
+      node = grp[rightDegree + 1].filter(n => n !== grid[y - 1][x - 1] && adjMat[n].indexOf(grid[y - 1][x]) >= 0)[0]
+      grid[y][x++] = node
+
+    }
+    node = grid[y++][x]
+  }
+
+}
+
+fillGrid()
+
+const findPath = (n1, n2) => {
+
+  let node = n1
+  let toVisit = []
+  let visited = []
+
+  do {
+    adjMat[node]
+      .filter(n => visited.indexOf(n) === -1 && toVisit.indexOf(n) === -1)
+      .forEach(n => toVisit.push(n))
+    // if (toVisit.indexOf(n2) >= 0)
+    node = toVisit.shift()
+
+  } while (node !== undefined)
+
+}
+findPath(1, 2)
