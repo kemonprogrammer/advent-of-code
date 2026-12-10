@@ -1,0 +1,88 @@
+1-100
+rhkgtncqrk
+htgkcntgrq
+cnthkrqcng
+thkrqcckgt
+hkrqtnckgt
+hkrrgtnckg
+thkcqrgtnc
+kgthtncqrg
+tnckgtkhtn
+cqrgtnckgq
+
+101-200
+rkhtncqrgt
+nckncqrkht
+ncqrgtnctg
+ncqrkhtncq
+rgtnkhtgnc
+qrkhtncqrg
+tqrkhtgncq
+rkhtncqrgc
+cqrkhtgncq
+rkhtncqrgk
+
+201-300
+ccqrkhtgnc
+qrkhtncqht
+gkccqrkhtg
+ncqrkhtncr
+khtgkccqrk
+htgncqrkht
+ntqrkhtgkc
+cqrkhtgncq
+rkhtcntqrk
+htgkccqrkh
+
+301-308
+tgncqrkh
+
+14-27:   kcntgrqcnthkrq
+100-113: qrkhtncqrgtnck
+
+270-285: ccqrkhtgncqrkhtc
+285-270: cthkrqcngthkrqcc
+
+
+--- 
+
+abcdeacbed
+ccaedebcae
+cdebcaaccd
+ebcdeaccde
+bbedeaccde
+acbedeaccd
+ceacbedeac
+cedceacbed
+eaccbedcea
+cbedeaaacb
+
+edceacbede
+ccaacbedce
+acbededcca
+acbedceacb
+ecbedccaac
+bedceacbed
+cbedccaacb
+edceaccaed
+cbedccaacb
+edceadccae
+
+dcbedccaac
+bedcebedcc
+aedcbedcca
+acbedcebbe
+dccaedcbed
+ccaacbeded
+ebbedccaed
+cbedccaacb
+ecaedebbed
+ccaedcbedc
+
+caacb
+
+24-31:  bcaaccde
+31-24:  edccaacb
+
+27-34:   accdebcd
+249-256: edccaacb
